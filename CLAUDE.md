@@ -13,6 +13,12 @@ and this repo bridges them.
 - **[docs/plan.md](docs/plan.md)** — design, verified write paths, open questions.
 - **`/conf-process`** — the skill that drives the workflow. Don't hand-roll a
   thin version of it in an ordinary session.
+- **[AI Events Speaking Pilot](https://app.notion.com/p/nearform/AI-Events-Speaking-Pilot-28b9aa50dea2801296f6cf1711a5a4b7)**
+  (Notion) — the criteria for target conferences: AI-focused events in target
+  markets (London, Dublin, major US & Canada metros), with a within-region
+  preference. Its event list is a view of the Events Calendar filtered to
+  `Organiser` ∋ `Tech / Speaker Programme` and `Tags` ∋ `AI`, so a suggested
+  event with those values shows up there automatically.
 
 ## The deterministic/judgment split
 

@@ -23,6 +23,77 @@ re-doing. Those are the entries that actually improve the skill.
 
 ## Entries
 
+### 2026-12-04 — bulk 2027 suggested events: TBA dates, CFPs "later", prior-year values
+
+**Situation:** Ryan asked for research into 2027 target conferences (criteria:
+the Notion "AI Events Speaking Pilot" page). Of 18 candidates he picked 17;
+he skipped ContainerDays & AI Context NY, whose CFP closed the next day. Two
+of them (AI Engineer NYC, AI Engineer Code) were announced but had no dates.
+Several CFPs could not be confirmed open on a live read: MLCon London's form
+didn't render, ODSC East had no banner, and AI Engineer Europe's Sessionboard
+page returned a 403 to automation.
+**Decision (Ryan):** "We can always add CFPs later." Add the TBA-date events
+anyway. Fix the 2026 AI Engineer Europe page (`Region: Americas`, no
+`Location`) to `Europe` / `London, UK`.
+**Applied:**
+
+- **Undated events:** created without `Date`, with `(Date TBA)` in the name.
+  This follows the precedent of "QCon AI New York (Date TBC)".
+- **CFP fields:** filled only where a live read showed the CFP open: CityAI
+  and OAI (Sessionize banner), AI Engineer Miami (live form), and AI Agent
+  Conference ("Now Open", rolling). AI Engineer Europe was also filled, from
+  the official event page's "The Call for Speakers is open". The rest were
+  left blank.
+- **Prior-year values:** `Affliation`, `Audience` and extra `Tags` were copied
+  from the 2026 page, e.g. `AINE`/`Partner` on AI Native DevCon and `Data &
+Analytics` on Databricks. The 2026 `Engagement` (`Speak`) and extra
+  `Organiser`/`Status` values were not copied; the suggested-event table
+  overrides them.
+  **Rule:** a dated-TBA event may be added as a suggested event, with no `Date`
+  and `(Date TBA)` in the name. "Add CFPs later" means leave unverifiable CFP
+  fields blank, not guess them. An organiser's own "CFP is open" statement
+  counts as a live read when the CFP tool itself blocks automation.
+  **Status:** open (1st instance).
+
+### 2026-11-10 — All Hands stat: sheet and Notion together, per speaker-talk
+
+**Situation:** updating the All Hands line "Conference speakers: 24
+acceptances, 16 talks given" for 2026 YTD. No definition was written down.
+Running the sheet-only method on the sheet as it stood around 2026-09-03 gives
+exactly 16 given and 23 acceptances (24 published), so last time's count was
+sheet-ticked rows, one per speaker per event. Notion has 8 confirmed tech
+`Speak` speaker-talks with no sheet row (Cian Clarke ×2, Alfonso Graziano ×2,
+David Min, Deepak Vensi, Luca Lanziani, plus Catania, whose sheet row was then
+still unticked).
+**Decision:** Ryan: count **sheet and Notion together**. 34 acceptances, 33
+given as of 2026-11-10.
+**Rule:** an acceptance is a speaker-talk (one per speaker per event) that is
+either ticked `Speaking` on the sheet with a 2026 start, or listed in `Who` on a
+Notion page with Organiser ∋ `Tech / Speaker Programme`, Engagement ∋ `Speak`,
+Status ∋ `Confirmed`. Counted once when on both. "Given" means the last day of
+the event is before the as-of date; an event under way is accepted but not yet
+given. Not counted: Notion pages that aren't `Confirmed` (AI Engineer World's
+Fair), and pages without the tech organiser (TedX Latina, SXSW, AI in Private
+Equity). Implemented in `scripts/report/allhands.js`.
+**Note:** this changes the method from last time. 34/33 is not directly
+comparable with 24/16; on the sheet-only basis the figure is 27/26.
+**Status:** open (1st time). Built into the `all-hands-summaries` skill.
+
+### 2026-11-10 — data gaps found by the All Hands join
+
+**Situation:** the sheet↔Notion join turned up: CloudConf 2026 (Alfonso,
+2026-05-06) ticked on the sheet with **no Notion page**; Saskatchewan Startup
+Summit's `Who` is `user://143d872b-…`, which does not resolve, while Adam
+Barrett's real ID is `333d872b-594c-81ba-…`; Ludovico Besana's
+`user://7ecfba85-…` resolves neither by `get_users` nor by `search`.
+**Decision:** none yet. Reported to Ryan; the join matched the unresolved ones
+on date plus event name and labelled them.
+**Rule:** `get_users(user_id)` resolves members **and some guests** by ID; IDs
+it returns empty for go to `search(query: <sheet email>, query_type: "user")`.
+Note this is an ID lookup, a different job from the name/email lookup that
+`get_users` fails at.
+**Status:** open.
+
 ### 2026-11-04 — AI-focused events get the `AI` tag (supersedes "never touch `Tags`")
 
 **Situation:** the two AGNTCon + MCPCon 2027 pages were created without `Tags`,
